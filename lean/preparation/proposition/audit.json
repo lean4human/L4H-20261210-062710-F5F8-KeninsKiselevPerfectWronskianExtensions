@@ -1,0 +1,97 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Dimension two and order one are included. The implications restrict the assertion to dimensions at least two and positive orders.",
+      "clause": "fields-and-parameters",
+      "conclusion": "The conjunction imposes the same existence equivalence separately over ℝ and over ℂ.",
+      "definitions": "The types ℝ and ℂ implement the ground fields in Notation 1. Fin d bounds the coordinate set by d.",
+      "dependencies": "Mathlib provides the field structures of ℝ and ℂ and the natural-number order used for the parameter bounds.",
+      "hypotheses": "The natural-number variables carry 2 ≤ d and 1 ≤ k. These lower bounds give the same integer pairs as the manuscript.",
+      "nonvacuity": "The admissible pair d = 2, k = 1 lies in both field cases, so the quantifier range has actual instances.",
+      "quantifiers": "Every pair of parameters is universally quantified, and both field instances are required at each pair.",
+      "scope_and_credit": "Notation 1 on p. 5 supplies the two fields, and Open Problem 1 on p. 22 supplies the dimension and order bounds.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The lower-degree subspace includes the constants and all degree-k polynomials. At k = 1 it contains the affine linear polynomials.",
+      "clause": "polynomial-ring-and-extension",
+      "conclusion": "The submodule join is the sum of the lower-degree subspace and the generator line. Their intersection is zero under the witness hypotheses.",
+      "definitions": "MvPolynomial (Fin d) K models the stated ring. restrictTotalDegree cuts off total degree at k and K ∙ p spans the generator.",
+      "dependencies": "Mathlib supplies multivariate polynomials, the total degree restriction, the submodule join and the span of a single vector.",
+      "hypotheses": "The surrounding witness predicate requires p ≠ 0 and homogeneity of degree k + 1, so every nonzero multiple of p has degree k + 1.",
+      "nonvacuity": "The lower-degree subspace contains 1, and an admissible generator enlarges it by a one-dimensional line.",
+      "quantifiers": "The extension is determined for each field and parameter pair and for each eligible choice of the generator p.",
+      "scope_and_credit": "Definition 8 on p. 16 and Open Problem 1 on p. 23 prescribe the one-generator extension and its lower-degree summand.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The zero multi-index is included, as are the indices of exact order k. At k = 1 the arity is d + 1.",
+      "clause": "multi-indices-and-arity",
+      "conclusion": "The resulting finite set has the stated binomial arity. Adding a slack coordinate identifies it with weak compositions of k.",
+      "definitions": "Finsupp on Fin d represents finite tuples of nonnegative integers. Its degree is the sum of coordinate exponents.",
+      "dependencies": "Mathlib supplies the finite set of bounded Finsupp degree. Its subtype is used directly as the square matrix index.",
+      "hypotheses": "The cut-off is the total multi-index degree ≤ k, as specified by Finsupp.finite_of_degree_le.",
+      "nonvacuity": "The zero tuple gives an index in every case, and the first partial derivative in each coordinate has its own index.",
+      "quantifiers": "Each natural multi-index of length d and total order at most k labels one row and one input slot.",
+      "scope_and_credit": "Notation 1 and Definitions 3–4 on pp. 5–6 specify the differential indexing and its arity for the complete bracket.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Every order from zero to k is present. For the zero multi-index each power is zero and the resulting operator is the identity.",
+      "clause": "wronskian",
+      "conclusion": "The determinant is the complete polynomial Wronskian with the derivative indices on rows and the polynomial arguments on columns.",
+      "definitions": "Matrix.det takes the determinant of the square matrix with entries pderivMulti α.val (f β). Products of powers of pderiv give ordinary iterates.",
+      "dependencies": "The correspondence uses Mathlib polynomial partial derivatives, endomorphism composition and the finite square matrix determinant.",
+      "hypotheses": "The row and column types are the same finite index type. Ordinary mixed partials give the coordinate composition in the manuscript.",
+      "nonvacuity": "At order one the rows evaluate the arguments and their first partial derivatives, giving the bracket displayed in the paper.",
+      "quantifiers": "An arbitrary polynomial family assigns one argument to every index β, and each derivative indexed by α acts on each argument.",
+      "scope_and_credit": "Notation 1, Eq. (7), Definition 3 and Example 5, pp. 5–6, supply the ordinary derivatives and the determinant convention.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "This equality tests the whole space, including constants, lower-degree terms and the added line at every permitted order.",
+      "clause": "perfectness",
+      "conclusion": "Equality with the extension requires both containment of the values in the extension and generation of the entire extension by those values.",
+      "definitions": "The set of w consists of the Wronskian values of those families. Submodule.span K takes their linear span over the same ground field.",
+      "dependencies": "The formal predicate combines the matrix determinant with a submodule span. Theorem 14 in the paper supplies closure as mathematical context.",
+      "hypotheses": "Each polynomial input is required to be in the very extension that appears on the right-hand side of the equality.",
+      "nonvacuity": "The right-hand side contains 1 and the nonzero top generator. An identically zero bracket cannot make the equality true.",
+      "quantifiers": "For a fixed candidate p the span ranges over every family with all its entries in the extension, as indicated by ∀ β.",
+      "scope_and_credit": "Definition 2 on p. 4 gives perfectness and Open Problem 1 on p. 23 applies the same span equality to the extension.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The smallest allowed order requires a nonzero quadratic. The witness degree is strictly above the degree cut-off in every allowed case.",
+      "clause": "homogeneous-witness",
+      "conclusion": "The same witness must have the prescribed exact total degree and yield a perfect extension under the full Wronskian bracket.",
+      "definitions": "The witness is an element of MvPolynomial (Fin d) K, and IsHomogeneous (k + 1) constrains all its supported terms.",
+      "dependencies": "The witness predicate depends on Mathlib homogeneity and the locally defined equality of the bracket span and extension.",
+      "hypotheses": "The explicit p ≠ 0 excludes the zero polynomial, which otherwise satisfies the homogeneous predicate in any degree.",
+      "nonvacuity": "At order one the fixed upstream result supplies an admissible perfect extension in each field, verifying that the witness case is attainable.",
+      "quantifiers": "For each fixed field and parameter pair a single polynomial p is existentially quantified before its three conditions are tested.",
+      "scope_and_credit": "The existential question occupies the end of p. 22 and the start of p. 23. The coefficient-level inquiries in the following Comment have separate scope.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At order one the reverse implication asserts existence. For all k ≥ 2 the forward implication rules out every eligible generator.",
+      "clause": "existence-classification",
+      "conclusion": "Existence implies k = 1 and k = 1 implies existence. Hence the target answers the existence question at all the source parameters.",
+      "definitions": "The left side of each equivalence is the witness predicate requiring degree k + 1 and the perfectness of the one-generator extension.",
+      "dependencies": "The statement uses the definitions within Target.lean. The proof candidate specializes the pinned TrureTuring result for characteristic-zero fields.",
+      "hypotheses": "The equivalences apply under 2 ≤ d and 1 ≤ k. Both specified fields have characteristic zero for the cited specialization.",
+      "nonvacuity": "The fixed result has a construction at order one for all allowed d and an obstruction at all greater allowed orders.",
+      "quantifiers": "For every admitted d and k there are two equivalences, each with its own existence proposition for the corresponding field.",
+      "scope_and_credit": "The authors pose existence in Open Problem 1. The order-one classification is the answer stated in the archive and credited to the fixed TrureTuring result.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "c71c3ee39129b742a437f8245ddcc03cdc0bfc1ef4ac78ceb801558be1d2fc6d",
+  "repository": "lean4human/L4H-20261210-062710-F5F8-KeninsKiselevPerfectWronskianExtensions",
+  "reviewer_operation": "site-review-cHYLzQAlReGidnmS8SklsnnvAPhxkBVE_t9P6e_04VY",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "Notation 1 and Definitions 2–4 and 8 supply the fields, complete bracket, one-generator extension and perfectness. Open Problem 1 on pp. 22–23 quantifies over arbitrary d ≥ 2 and k ≥ 1 and asks whether an exact-degree homogeneous witness exists. Every object and condition appears in the frozen target. The frozen iff states the classification that answers this question in both source fields. The following Comment poses further computations for a prescribed generator, with separate coordinates recorded in the review evidence.",
+  "source_digest": "14701c39717de5103f87e148e10e58e628963fb21c958f67119fec8ec24e2703",
+  "target_id": "proposition"
+}
